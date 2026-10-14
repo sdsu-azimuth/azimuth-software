@@ -3,7 +3,6 @@ from PIL import Image
 import time
 from pathlib import Path
 import cv2
-import io
 import os
 
 dir_path = os.path.dirname(__file__)
