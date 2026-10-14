@@ -3,9 +3,13 @@ from PIL import Image
 import time
 from pathlib import Path
 import cv2
+import io
+import os
 
-folder_path = Path("/Users/duanegennaro/Playground/Drone_test_file/test_photos/")
-new_folders = Path("/Users/duanegennaro/Playground/Drone_test_file/processed/")
+dir_path = os.path.dirname(__file__)
+
+folder_path = Path(dir_path + "/test_photos/")
+new_folders = Path(dir_path + "/processed/")
 
 model = YOLO("yolo26s.pt")
 
