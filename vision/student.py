@@ -15,7 +15,7 @@ model = YOLO("yolo26s.pt")
 start = time.time()
 photo_num = 0
 for picture in folder_path.iterdir():
-    if picture.is_file():
+    if picture.is_file() and ".gitkeep" not in picture.name:
         name_folder = Path(str(new_folders) + "/" + picture.name.split('.')[0])
         name_folder.mkdir(parents=True, exist_ok=True)
 
@@ -55,7 +55,7 @@ for picture in folder_path.iterdir():
         # Save the annotated image
         cv2.imwrite(str(name_folder) + "/annotated" + str(photo_num) +".jpg", annotated_image)
 
-        print("Saved annotated image as" + "annotated" + str(photo_num) +".jpg")
+        print("Saved annotated image as " + "annotated" + str(photo_num) +".jpg")
         photo_num += 1
 
 end = time.time()
