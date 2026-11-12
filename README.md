@@ -1,6 +1,7 @@
 # C-UASC Companion Computer Software
 
 Software for the autonomous companion computer used by the C-UASC UAV team.
+(This code will all be running on the jetson orin nano super)
 
 This repository contains the computer-vision, mission-management, telemetry, and
 ArduPilot communication systems running on the Jetson Orin Nano Super.
