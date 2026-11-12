@@ -37,3 +37,29 @@ class Action:
         """Return to launch (RTL)"""
         await self.action.return_to_launch()
         print("Returning to launch")
+
+    async def move_to_coordinate(
+        self,
+        latitude: float,
+        longitude: float,
+        altitude: float,
+        yaw: float,
+    ):
+        """
+        Move to a GPS coordinate.
+        yaw is in degrees, where:
+            yaw=0: face north
+            yaw=90: face east
+            yaw=180: face south
+            yaw=270: face west
+            yaw=math.nan: maintain current yaw
+        """
+        await self.action.goto_location(
+            latitude,
+            longitude,
+            altitude,
+            yaw, 
+        )
+        print(f"Moving to ({latitude}, {longitude})")
+
+    

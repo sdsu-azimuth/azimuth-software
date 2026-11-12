@@ -2,9 +2,6 @@ import asyncio
 import yaml
 from pathlib import Path
 
-from mavsdk.asyncio.plugins.telemetry import TelemetryAsync
-from mavsdk.asyncio.plugins.action import ActionAsync
-
 PROJECT_DIR = Path(__file__).resolve().parent
 CURRENT_FLIGHT_PATH = PROJECT_DIR.parent / "current_flight.yaml"
 
@@ -17,16 +14,15 @@ not sure yet
 """
 
 class FSM:
-    def __init__(self, drone):
-        self.drone = drone
-        self.telemetry = TelemetryAsync(drone)
-        self.action = ActionAsync(drone)
+    def __init__(self, actions, telemetry):
+        self.actions = actions
+        self.telemetry = telemetry
 
     def load_current_missions(self):
         with CURRENT_FLIGHT_PATH.open("r") as file:
             current_flight = yaml.safe_load(file)
 
-        catalog_path = Path(current_flight["mission_catalog"])
+        catalog_path = CURRENT_FLIGHT_PATH.parent / current_flight["mission_catalog"]
 
         with catalog_path.open("r") as file:
             catalog = yaml.safe_load(file)
@@ -57,7 +53,7 @@ class FSM:
         print(f"executing fallback: {fallback_type}")
         # Implement the logic to handle different fallback scenarios
 
-    async def run_mission(self):
+    async def run_missions(self):
         missions, current_flight = self.load_current_missions()
         
         # run each mission in the current_flight.yaml

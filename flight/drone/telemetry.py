@@ -1,6 +1,5 @@
 import asyncio
-
-import FSM.fsm as FSM
+import logging
 
 from mavsdk.asyncio.plugins.telemetry import TelemetryAsync
 
@@ -12,6 +11,8 @@ mainly used for health checks and monitoring the drone's state
 
 """
 
+logger = logging.getLogger(__name__)
+
 class Telemetry:
     def __init__(self, drone):
         self.drone = drone
@@ -19,21 +20,22 @@ class Telemetry:
 
     async def tsa_precheck(self):
         """Perform TSA preflight check"""
-        print("TSA preflight check...") # im so dead why did it do this inline suggestion
-
+        logger.info("starting TSA preflight check")
+    
         # keep asking for health status until gps position is ok
-        print("waiting for GPS position to be OK")
+        logger.info("waiting for GPS position to be OK")
         try:
-            await self.wait_for_gps()
-            print("GPS position OK")
+            await asyncio.wait_for(self.wait_for_gps(), timeout=20)
+            logger.info("GPS position OK")
+            return True 
     
         except asyncio.TimeoutError:
-            print("timed out waiting for GPS/home position")
-            return None
+            logger.error("timed out waiting for GPS/home position")
+            return False
     
         except Exception as error:
-            print(f"telemetry health check failed: {error}")
-            return None
+            logger.error("telemetry health check failed: %s", error)
+            return False
         
     async def wait_for_gps(self):
         while True:
@@ -47,13 +49,26 @@ class Telemetry:
         return battery.remaining_percent
 
     async def is_armed(self):
-        """Returns True if the drone is armed, False otherwise."""
         return await self.telemetry.armed()
 
     async def is_in_air(self):
-        """Returns True if the drone is currently flying/in the air."""
         return await self.telemetry.in_air()
 
     async def get_flight_mode(self):
         """Returns the current flight mode (HOLD, TAKEOFF, RTL, etc.)."""
         return await self.telemetry.flight_mode()
+
+    async def get_position(self):
+        return await self.telemetry.position()
+
+    async def get_home_position(self):
+        return await self.telemetry.home()
+
+    async def get_connection_state(self):
+        return await self.telemetry.connection_state()
+
+    async def get_landed_state(self):
+        return await self.telemetry.landed_state()
+
+    async def get_velocity(self):
+        return await self.telemetry.velocity_ned()

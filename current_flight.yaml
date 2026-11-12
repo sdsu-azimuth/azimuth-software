@@ -10,20 +10,10 @@ missions:
 
 mission_catalog: mission_catalog.yaml
 
-execution:
-  auto_arm: false
-  auto_takeoff: false
-  auto_rtl: true
-  auto_land: true
-
-safety:
-  require_global_position: true
-  require_home_position: true
-  min_battery_percent: 30
-  abort_on_connection_loss: true
-
-logging:
-  directory: logs/flight_001
-  save_telemetry: true
-  save_images: true
-  save_detections: true
+gps:
+  home_position: [37.7749, -122.4194, 10]  # Example coordinates (latitude, longitude, altitude)
+  waypoints:
+    - [37.7750, -122.4195, 20] 
+    - [37.7751, -122.4196, 30]
+    - [37.7752, -122.4197, 40]
+    - [37.7753, -122.4198, 50]
