@@ -1,0 +1,130 @@
+missions:
+  basic_test:
+    - name: ARM
+      timeout: 10.0
+      failure_path: DISARM
+      fallback: disarm
+
+    - name: TAKEOFF
+      timeout: 15.0
+      failure_path: RTL
+      fallback: land
+
+    - name: HOVER
+      timeout: 5.0
+      failure_path: RTL
+      fallback: hold
+
+    - name: RTL
+      timeout: 30.0
+      failure_path: LAND
+      fallback: land
+
+  circuit_time_trial:
+    - name: ARM
+      timeout: 10.0
+      failure_path: DISARM
+      fallback: disarm
+
+    - name: TAKEOFF
+      timeout: 15.0
+      failure_path: RTL
+      fallback: land
+
+    - name: CIRCUIT
+      timeout: 180.0
+      failure_path: RTL
+      fallback: rtl
+
+    - name: RTL
+      timeout: 30.0
+      failure_path: LAND
+      fallback: land
+
+  object_localization:
+    - name: ARM
+      timeout: 10.0
+      failure_path: DISARM
+      fallback: disarm
+
+    - name: TAKEOFF
+      timeout: 15.0
+      failure_path: RTL
+      fallback: land
+
+    - name: SEARCH_OBJECTS
+      timeout: 60.0 # change the timeout longer or shorter depending on the expected time to find objects
+      failure_path: RTL
+      fallback: rtl
+
+    - name: SAVE_LOCATIONS
+      timeout: 20.0
+      failure_path: RTL
+      fallback: rtl
+
+    - name: RTL
+      timeout: 30.0
+      failure_path: LAND
+      fallback: land
+
+  package_drop:
+    - name: ARM
+      timeout: 10.0
+      failure_path: DISARM
+      fallback: disarm
+
+    - name: TAKEOFF
+      timeout: 15.0
+      failure_path: RTL
+      fallback: land
+
+    - name: LOCATE_TARGET
+      timeout: 180.0
+      failure_path: RTL
+      fallback: rtl
+
+    - name: APPROACH_TARGET
+      timeout: 60.0
+      failure_path: RTL
+      fallback: rtl
+
+    - name: DROP_PACKAGE
+      timeout: 15.0
+      failure_path: RTL
+      fallback: rtl
+
+    - name: RTL
+      timeout: 30.0
+      failure_path: LAND
+      fallback: land
+
+  package_recovery:
+    - name: ARM
+      timeout: 10.0
+      failure_path: DISARM
+      fallback: disarm
+
+    - name: TAKEOFF
+      timeout: 15.0
+      failure_path: RTL
+      fallback: land
+
+    - name: SEARCH_PACKAGE
+      timeout: 300.0
+      failure_path: RTL
+      fallback: rtl
+
+    - name: APPROACH_PACKAGE
+      timeout: 60.0
+      failure_path: RTL
+      fallback: rtl
+
+    - name: RECOVER_PACKAGE
+      timeout: 60.0
+      failure_path: RTL
+      fallback: rtl
+
+    - name: RTL
+      timeout: 30.0
+      failure_path: LAND
+      fallback: land

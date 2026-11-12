@@ -1,0 +1,29 @@
+flight:
+  id: flight_001
+  environment: sitl
+  operator: ""
+
+missions:
+  - name: basic_test
+  - name: object_localization
+  - name: package_drop
+
+mission_catalog: mission_catalog.yaml
+
+execution:
+  auto_arm: false
+  auto_takeoff: false
+  auto_rtl: true
+  auto_land: true
+
+safety:
+  require_global_position: true
+  require_home_position: true
+  min_battery_percent: 30
+  abort_on_connection_loss: true
+
+logging:
+  directory: logs/flight_001
+  save_telemetry: true
+  save_images: true
+  save_detections: true
