@@ -59,6 +59,7 @@ class Telemetry:
         return await self.telemetry.flight_mode()
 
     async def get_position(self):
+        """Returns the current GPS position of the drone including latitude, longitude, and altitude."""
         return await self.telemetry.position()
 
     async def get_home_position(self):
