@@ -1,4 +1,5 @@
 import asyncio
+import logging
 
 from mavsdk.asyncio.plugins.action import ActionAsync
 
@@ -8,6 +9,8 @@ for anything that sends commands to change the drone's behavior or state
 
 """
 
+logger = logging.getLogger(__name__)
+
 class Action:
     def __init__(self, drone):
         self.drone = drone
@@ -16,27 +19,27 @@ class Action:
     async def arm(self):
         """Arm the drone"""
         await self.action.arm()
-        print("Drone armed")
+        logger.info("Drone armed")
 
     async def disarm(self):
         """Disarm the drone"""
         await self.action.disarm()
-        print("Drone disarmed")
+        logger.info("Drone disarmed")
 
     async def takeoff(self):
         """Take off the drone"""
         await self.action.takeoff()
-        print("Drone taking off")
+        logger.info("Drone taking off")
 
     async def land(self):
         """Land the drone"""
         await self.action.land()
-        print("Drone landing")
+        logger.info("Drone landing")
 
     async def return_to_launch(self):
         """Return to launch (RTL)"""
         await self.action.return_to_launch()
-        print("Returning to launch")
+        logger.info("Returning to launch")
 
     async def move_to_coordinate(
         self,
@@ -60,6 +63,6 @@ class Action:
             altitude,
             yaw, 
         )
-        print(f"Moving to ({latitude}, {longitude})")
+        logger.info(f"Moving to ({latitude}, {longitude})")
 
     
