@@ -65,4 +65,10 @@ class Action:
         )
         logger.info(f"Moving to ({latitude}, {longitude})")
 
+    #rotate x degrees
+
+    #increase hight x amount
     
+    #decrease hight x amount
+
+    #move in x direction, y distance
