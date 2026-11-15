@@ -28,7 +28,7 @@ for i in range(num_processed):
             for box, confidence, class_id in zip(result.boxes.xyxy, result.boxes.conf, result.boxes.cls):
                 print(f"Box: {box}, Confidence: {confidence}, Class ID: {class_id}")
                 
-        time.sleep(1/5)
+        # time.sleep(1/5)
 
 end_time = datetime.datetime.now()
 elapsed_time = (end_time - start_time).total_seconds()
