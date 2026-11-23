@@ -9,7 +9,7 @@ photo_dir = current_dir.joinpath("test_photos")
 model = YOLO("yolo26s.pt")  # load a pretrained YOLO26n model
 
 photos = [f for f in photo_dir.iterdir() if f.is_file()]
-num_processed = 600
+num_processed = 60
 
 results = model(photos[0]) # run inference on the first image to warm up the model
 
