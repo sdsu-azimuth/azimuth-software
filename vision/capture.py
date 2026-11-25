@@ -1,4 +1,6 @@
+from os import path
 import cv2
+from pathlib import Path
 from datetime import datetime
 
 pipeline = (
@@ -23,8 +25,9 @@ for _ in range(30):
 
 if success:
     filename = f"photo_{datetime.now().strftime('%Y%m%d_%H%M%S')}.jpg"
-    cv2.imwrite(filename, frame)
-    print(f"Photo saved as {filename}")
+    photo_path = path(__file__).parent.joinpath("photos").joinpath(filename)
+    # cv2.imwrite(filename, frame)
+    print(f"Photo saved as {photo_path}")
 else:
     print("Could not capture image")
 
