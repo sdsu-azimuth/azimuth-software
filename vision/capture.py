@@ -33,6 +33,6 @@ def capture_photo():
 
 
 for _ in range(5):  # Capture 5 photos
-    capture_photo()
+    capture_photo() # still need to get it to be able to take a photo save return name then take another one
 
 camera.release()
